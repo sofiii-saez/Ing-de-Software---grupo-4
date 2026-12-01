@@ -11,7 +11,6 @@ Las instrucciones de instalación, ejecución de pruebas y actualización de la 
 - **Pendientes y errores conocidos:** como issues en el [tablero](https://github.com/users/sofiii-saez/projects/5). Los principales:
   - Repetir la prueba de aceptación con todas las consultas pasando por la IA.
   - La verificación de correos toma el punto final de una oración como parte del correo.
-  - El modelo de respaldo (`MODEL_RESPALDO`) no estaba disponible para la clave usada.
   - Falta limitar las consultas por usuario.
   - Falta un historial de cambios del panel (riesgo R4).
   - Falta respaldar `data/faqs.json` antes de cada cambio (riesgo R6).
