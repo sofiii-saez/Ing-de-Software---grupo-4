@@ -69,7 +69,9 @@ function burbuja(rol, contenido) {
   const li = el("li", `msg ${rol}`);
   contenido.forEach((c) => li.append(typeof c === "string" ? el("p", "", c) : c));
   mensajes.append(li);
-  li.scrollIntoView({ behavior: "smooth", block: "end" });
+    // Respuestas largas: se muestra su inicio (bajo la barra fija). Mensajes cortos: se muestra el final.
+  const larga = rol === "bot" && li.offsetHeight > window.innerHeight * 0.6;
+  li.scrollIntoView({ behavior: "smooth", block: larga ? "start" : "end" });
   return li;
 }
 
