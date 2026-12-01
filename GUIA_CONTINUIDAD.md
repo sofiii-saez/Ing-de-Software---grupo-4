@@ -19,7 +19,7 @@ Las instrucciones de instalación, ejecución de pruebas y actualización de la 
 
 ## Ambiente pre productivo (Render)
 
-- **Dirección:** [COMPLETAR link de Render] (panel en `/admin`).
+- **Dirección:** chat en https://ing-de-software-grupo-4.onrender.com/ y panel de administración en https://ing-de-software-grupo-4.onrender.com/admin
 - Se despliega solo desde `main` en cada merge. Las variables de `.env` se configuran en Render → *Environment* (sin `PORT`, que lo pone Render).
 - Plan gratuito: se apaga tras 15 minutos sin uso y la primera consulta puede tardar hasta un minuto.
 - **Los cambios hechos desde el panel se pierden cuando Render se apaga, reinicia o vuelve a desplegar.** Para que un cambio en la base sea permanente, hay que hacerlo en `data/faqs.json` del repositorio y subirlo con un pull request.
