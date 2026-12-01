@@ -71,7 +71,7 @@ test/                  Pruebas unitarias y de integración (node --test)
 2. **Crear el archivo `.env`** a partir del ejemplo:
    - Mac/Linux: `cp .env.example .env`
    - Windows (PowerShell): `copy .env.example .env`
-3. **(Opcional) Pegar la API key de Gemini** en `.env`, en la línea `API_KEY=`. Se crea gratis en [Google AI Studio](https://aistudio.google.com) → Claves de API, sin configurar facturación. Sin key, el asistente funciona solo con el buscador.
+3. **(Opcional) Pegar la clave de API de Gemini** en `.env`, en la línea `API_KEY=`. Se crea gratis en [Google AI Studio](https://aistudio.google.com) → Claves de API, sin configurar facturación. Sin clave, el asistente funciona solo con el buscador.
 4. **Crear el administrador del panel:**
    ```bash
    npm run crear-admin
@@ -87,12 +87,12 @@ test/                  Pruebas unitarias y de integración (node --test)
 ## Pruebas
 
 ```bash
-npm test              # todas pruebas unitarias y de integración (no usan internet ni la API key)
+npm test              # todas las pruebas unitarias y de integración (no usan internet ni la API key)
 npm run evaluar       # set de aceptación de 40 consultas, modo sin IA → pruebas/reporte_aceptacion_sin_ia.md
 npm run evaluar:ia    # mismo set, con Gemini → pruebas/reporte_aceptacion_con_ia.md (demora ~10 min; si se acaba la cuota, se retoma otro día)
 ```
 
-> **Ojo con el plan gratuito de Gemini:** Gemini 2.5 Flash permite ~5 consultas por minuto y ~20 por día por proyecto (revisar en AI Studio → Límite de frecuencia). `evaluar:ia` espera 13 s entre consultas y, si se acaba el límite o el modelo está saturado, usa `MODEL_RESPALDO`. Para ver qué modelos acepta tu key: `npm run modelos`.
+> **Límites del plan gratuito de Gemini:** Gemini 2.5 Flash permite ~5 consultas por minuto y ~20 por día por proyecto (revisar en AI Studio → Límite de frecuencia). `evaluar:ia` espera 13 s entre consultas y, si se acaba el límite o el modelo está saturado, usa `MODEL_RESPALDO`. Para ver qué modelos acepta la clave configurada: `npm run modelos`.
 
 ## Actualizar la base desde un Excel nuevo
 
@@ -101,7 +101,7 @@ pip install openpyxl
 python scripts/importar_excel.py ruta/al/excel.xlsx
 ```
 
-Ojo: esto **reemplaza** `data/faqs.json`, incluidos los cambios hechos desde el panel.
+Importante: esto **reemplaza** `data/faqs.json`, incluidos los cambios hechos desde el panel.
 
 ## Seguridad y datos
 
@@ -113,32 +113,7 @@ Ojo: esto **reemplaza** `data/faqs.json`, incluidos los cambios hechos desde el 
 
 ---
 
-## Guía de Continuidad y Operación (v0.1.0)
 
-Esta sección permite a cualquier equipo técnico instalar, ejecutar, probar y seguir desarrollando el **Asistente Virtual de Trámites y Servicios Municipales de Peñalolén**.
+## Guía de continuidad
 
-### 1. Requisitos e Instalación
-* **Requisitos previos:** Tener instalado **Node.js (v20 o superior)**.
-* **Descarga e instalación:**
-  1. Clonar el repositorio: `git clone https://github.com/sofiii-saez/Ing-de-Software---grupo-4.git`
-  2. Entrar a la carpeta del proyecto e instalar dependencias: `npm install`
-
-### 2. Configuración de Credenciales (`.env`)
-Por seguridad, las claves privadas no se guardan en el repositorio. Para encender el sistema:
-1. Crear una copia del archivo `.env.example` y nombrarla `.env`.
-2. Completar las variables requeridas dentro de `.env`:
-   * `GEMINI_API_KEY`: Llave de acceso a la API de Google Gemini.
-   * `ADMIN_USER` y `ADMIN_PASS_HASH`: Credenciales del funcionario administrador del panel.
-   * `SESSION_SECRET`: Clave secreta para firmar las sesiones del panel.
-
-### 3. Ejecución y Pruebas
-* **Iniciar la aplicación web:** Ejecutar `npm start` y abrir `http://localhost:3000` en el navegador (el panel de administración está disponible en `/admin.html`).
-* **Ejecutar pruebas automatizadas:** Ejecutar `npm test` para correr las 59 pruebas unitarias y de integración (deben aprobar al 100% antes de publicar cualquier cambio).
-* **Ejecutar evaluación de aceptación:** Ejecutar `npm run evaluar` para validar el comportamiento del asistente frente al set de 40 consultas acordadas con la Municipalidad.
-
-### 4. Flujo de Trabajo para Nuevas Mejoras
-Para mantener la estabilidad del producto, todo cambio futuro debe seguir este flujo en GitHub:
-1. Crear una rama nueva desde `main` actualizada con un nombre descriptivo (ejemplo: `feature/historial-cambios` o `fix/rate-limiting`).
-2. Desarrollar la mejora junto con sus pruebas automatizadas correspondientes.
-3. Abrir un **Pull Request (PR)** hacia `main` y esperar a que el flujo de **GitHub Actions** (`pruebas.yml`) termine en verde.
-4. Solicitar la revisión y aprobación de otro integrante del equipo antes de ejecutar el **Merge** hacia `main`.
+La información para continuar con el proyecto (estado de la versión v0.1.0, ambiente pre productivo, requisitos para un piloto y traspaso de cuentas) se encuentra en [GUIA_CONTINUIDAD.md](GUIA_CONTINUIDAD.md).
