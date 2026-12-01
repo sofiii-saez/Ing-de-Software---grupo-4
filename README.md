@@ -110,3 +110,35 @@ Ojo: esto **reemplaza** `data/faqs.json`, incluidos los cambios hechos desde el 
 - El asistente no pide datos personales, muestra un aviso y rechaza consultas que traen RUT, correo o celular. Esas consultas no se envían a la IA.
 - El servidor **no guarda** el texto de las consultas. Solo registra en consola el tipo de respuesta y el N° de registro.
 - Cabeceras de seguridad (CSP, X-Frame-Options, nosniff). Todo el texto se muestra con `textContent` (sin inyección de HTML).
+
+---
+
+## Guía de Continuidad y Operación (v0.1.0)
+
+Esta sección permite a cualquier equipo técnico instalar, ejecutar, probar y seguir desarrollando el **Asistente Virtual de Trámites y Servicios Municipales de Peñalolén**.
+
+### 1. Requisitos e Instalación
+* **Requisitos previos:** Tener instalado **Node.js (v20 o superior)**.
+* **Descarga e instalación:**
+  1. Clonar el repositorio: `git clone https://github.com/sofiii-saez/Ing-de-Software---grupo-4.git`
+  2. Entrar a la carpeta del proyecto e instalar dependencias: `npm install`
+
+### 2. Configuración de Credenciales (`.env`)
+Por seguridad, las claves privadas no se guardan en el repositorio. Para encender el sistema:
+1. Crear una copia del archivo `.env.example` y nombrarla `.env`.
+2. Completar las variables requeridas dentro de `.env`:
+   * `GEMINI_API_KEY`: Llave de acceso a la API de Google Gemini.
+   * `ADMIN_USER` y `ADMIN_PASS_HASH`: Credenciales del funcionario administrador del panel.
+   * `SESSION_SECRET`: Clave secreta para firmar las sesiones del panel.
+
+### 3. Ejecución y Pruebas
+* **Iniciar la aplicación web:** Ejecutar `npm start` y abrir `http://localhost:3000` en el navegador (el panel de administración está disponible en `/admin.html`).
+* **Ejecutar pruebas automatizadas:** Ejecutar `npm test` para correr las 59 pruebas unitarias y de integración (deben aprobar al 100% antes de publicar cualquier cambio).
+* **Ejecutar evaluación de aceptación:** Ejecutar `npm run evaluar` para validar el comportamiento del asistente frente al set de 40 consultas acordadas con la Municipalidad.
+
+### 4. Flujo de Trabajo para Nuevas Mejoras
+Para mantener la estabilidad del producto, todo cambio futuro debe seguir este flujo en GitHub:
+1. Crear una rama nueva desde `main` actualizada con un nombre descriptivo (ejemplo: `feature/historial-cambios` o `fix/rate-limiting`).
+2. Desarrollar la mejora junto con sus pruebas automatizadas correspondientes.
+3. Abrir un **Pull Request (PR)** hacia `main` y esperar a que el flujo de **GitHub Actions** (`pruebas.yml`) termine en verde.
+4. Solicitar la revisión y aprobación de otro integrante del equipo antes de ejecutar el **Merge** hacia `main`.
